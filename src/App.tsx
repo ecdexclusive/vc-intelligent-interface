@@ -44,23 +44,40 @@ import { storage, List, SavedSearch } from './lib/storage';
 
 // --- Components ---
 
+function AnimatedIcon({ children }: { children: React.ReactNode }) {
+  return (
+    <motion.div
+      whileHover={{ scale: 1.2, rotate: 5 }}
+      whileTap={{ scale: 0.9 }}
+      transition={{ type: "spring", stiffness: 400, damping: 17 }}
+      className="flex items-center justify-center"
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 function SidebarItem({ icon, label, to, count }: { icon?: React.ReactNode, label: string, to: string, count?: number }) {
   return (
     <NavLink 
       to={to}
       className={({ isActive }) => cn(
         "w-full flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition-colors",
-        isActive ? "bg-white text-black shadow-sm border border-[#eaeaea] border-l-2 border-l-[#D4AF37]" : "text-[#666] hover:text-black"
+        isActive ? "bg-white shadow-sm border border-[#eaeaea] border-l-2 border-l-[#D4AF37]" : "text-[#666] hover:text-[#707173]"
       )}
     >
-      <div className="flex items-center gap-3">
-        {icon}
-        {label}
-      </div>
-      {count !== undefined && count > 0 && (
-        <span className="text-[10px] font-bold bg-black text-white px-1.5 py-0.5 rounded-full">
-          {count}
-        </span>
+      {({ isActive }) => (
+        <>
+          <div className={cn("flex items-center gap-3", isActive && "shiny-text")}>
+            {icon && <AnimatedIcon>{icon}</AnimatedIcon>}
+            {label}
+          </div>
+          {count !== undefined && count > 0 && (
+            <span className="text-[10px] font-bold bg-[#707173] text-white px-1.5 py-0.5 rounded-full">
+              {count}
+            </span>
+          )}
+        </>
       )}
     </NavLink>
   );
@@ -70,7 +87,7 @@ function StatCard({ label, value }: { label: string, value: string }) {
   return (
     <div className="p-5 bg-white border border-[#eaeaea] rounded-xl shadow-sm border-l-2 border-l-[#D4AF37]">
       <div className="text-[10px] font-bold text-[#888] uppercase tracking-widest mb-2">{label}</div>
-      <div className="font-bold text-sm text-black">{value}</div>
+      <div className="font-bold text-sm shiny-text">{value}</div>
     </div>
   );
 }
@@ -165,7 +182,7 @@ function CompaniesPage() {
         </div>
         <div className="flex items-center gap-2">
           <button onClick={saveSearch} className="vercel-button vercel-button-secondary">
-            <Save size={14} />
+            <AnimatedIcon><Save size={14} /></AnimatedIcon>
             Save Search
           </button>
         </div>
@@ -188,14 +205,14 @@ function CompaniesPage() {
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="bg-[#fafafa] border-b border-[#eaeaea]">
-              <th className="px-6 py-3 text-[11px] font-bold text-[#888] uppercase tracking-widest cursor-pointer hover:text-black" onClick={() => requestSort('name')}>
-                <div className="flex items-center gap-2">Company <ArrowUpDown size={12} /></div>
+              <th className="px-6 py-3 text-[11px] font-bold text-[#888] uppercase tracking-widest cursor-pointer hover:text-[#707173]" onClick={() => requestSort('name')}>
+                <div className="flex items-center gap-2">Company <AnimatedIcon><ArrowUpDown size={12} /></AnimatedIcon></div>
               </th>
-              <th className="px-6 py-3 text-[11px] font-bold text-[#888] uppercase tracking-widest cursor-pointer hover:text-black" onClick={() => requestSort('industry')}>
-                <div className="flex items-center gap-2">Industry <ArrowUpDown size={12} /></div>
+              <th className="px-6 py-3 text-[11px] font-bold text-[#888] uppercase tracking-widest cursor-pointer hover:text-[#707173]" onClick={() => requestSort('industry')}>
+                <div className="flex items-center gap-2">Industry <AnimatedIcon><ArrowUpDown size={12} /></AnimatedIcon></div>
               </th>
-              <th className="px-6 py-3 text-[11px] font-bold text-[#888] uppercase tracking-widest cursor-pointer hover:text-black" onClick={() => requestSort('stage')}>
-                <div className="flex items-center gap-2">Stage <ArrowUpDown size={12} /></div>
+              <th className="px-6 py-3 text-[11px] font-bold text-[#888] uppercase tracking-widest cursor-pointer hover:text-[#707173]" onClick={() => requestSort('stage')}>
+                <div className="flex items-center gap-2">Stage <AnimatedIcon><ArrowUpDown size={12} /></AnimatedIcon></div>
               </th>
               <th className="px-6 py-3 text-[11px] font-bold text-[#888] uppercase tracking-widest">Location</th>
               <th className="px-6 py-3"></th>
@@ -221,10 +238,10 @@ function CompaniesPage() {
               >
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded bg-black text-white flex items-center justify-center font-bold text-sm">
+                    <div className="w-8 h-8 rounded bg-[#707173] text-white flex items-center justify-center font-bold text-sm shadow-inner">
                       {company.name[0]}
                     </div>
-                    <span className="font-semibold text-sm">{company.name}</span>
+                    <span className="font-semibold text-sm shiny-text">{company.name}</span>
                   </div>
                 </td>
                 <td className="px-6 py-4 text-sm text-[#444]">{company.industry}</td>
@@ -233,7 +250,7 @@ function CompaniesPage() {
                 </td>
                 <td className="px-6 py-4 text-sm text-[#666]">{company.location}</td>
                 <td className="px-6 py-4 text-right">
-                  <ChevronRight size={18} className="inline text-[#eaeaea] group-hover:text-black" />
+                  <AnimatedIcon><ChevronRight size={18} className="inline text-[#eaeaea] group-hover:text-[#707173]" /></AnimatedIcon>
                 </td>
               </tr>
             ))}
@@ -337,23 +354,23 @@ function CompanyDetailPage() {
 
   return (
     <div className="max-w-5xl mx-auto pb-20">
-      <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-sm text-[#666] hover:text-black mb-8">
-        <ArrowRight size={14} className="rotate-180" /> Back to Search
+      <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-sm text-[#666] hover:text-[#707173] mb-8">
+        <AnimatedIcon><ArrowRight size={14} className="rotate-180" /></AnimatedIcon> Back to Search
       </button>
 
       <div className="flex items-start justify-between mb-10">
         <div className="flex items-center gap-6">
-          <div className="w-20 h-20 rounded-2xl bg-black text-white flex items-center justify-center text-3xl font-bold shadow-lg">
+          <div className="w-20 h-20 rounded-2xl bg-[#707173] text-white flex items-center justify-center text-3xl font-bold shadow-lg border border-white/20">
             {company.name[0]}
           </div>
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-4xl font-bold tracking-tight">{company.name}</h1>
+              <h1 className="text-4xl font-bold tracking-tight shiny-text">{company.name}</h1>
               <span className="vercel-badge vercel-badge-gold">{company.stage}</span>
             </div>
             <div className="flex items-center gap-4 mt-3">
-              <a href={company.website} target="_blank" rel="noreferrer" className="text-sm text-[#666] hover:text-black flex items-center gap-1.5 font-medium">
-                <Globe size={14} /> {company.website.replace(/^https?:\/\//, '')} <ExternalLink size={12} />
+              <a href={company.website} target="_blank" rel="noreferrer" className="text-sm text-[#666] hover:text-[#707173] flex items-center gap-1.5 font-medium">
+                <AnimatedIcon><Globe size={14} /></AnimatedIcon> {company.website.replace(/^https?:\/\//, '')} <AnimatedIcon><ExternalLink size={12} /></AnimatedIcon>
               </a>
               <span className="text-[#eaeaea]">|</span>
               <span className="text-sm text-[#666] flex items-center gap-1.5 font-medium">
@@ -364,7 +381,7 @@ function CompanyDetailPage() {
         </div>
         <div className="relative">
           <button onClick={() => setShowListMenu(!showListMenu)} className="vercel-button vercel-button-primary">
-            <Plus size={14} /> Save to List
+            <AnimatedIcon><Plus size={14} /></AnimatedIcon> Save to List
           </button>
           <AnimatePresence>
             {showListMenu && (
@@ -411,7 +428,7 @@ function CompanyDetailPage() {
                 <div className="p-8 bg-white border border-[#eaeaea] rounded-xl shadow-sm space-y-6">
                   <div>
                     <div className="text-[10px] font-bold text-[#888] uppercase tracking-widest mb-3">AI Summary</div>
-                    <p className="text-sm text-black leading-relaxed font-medium">{company.enrichedSummary}</p>
+                    <p className="text-sm text-[#707173] leading-relaxed font-medium">{company.enrichedSummary}</p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -420,7 +437,7 @@ function CompanyDetailPage() {
                       <ul className="space-y-2">
                         {company.whatTheyDo?.map((bullet, i) => (
                           <li key={i} className="text-sm text-[#444] flex items-start gap-2">
-                            <span className="mt-1.5 w-1 h-1 rounded-full bg-black shrink-0" />
+                            <span className="mt-1.5 w-1 h-1 rounded-full bg-[#707173] shrink-0" />
                             {bullet}
                           </li>
                         ))}
@@ -444,8 +461,8 @@ function CompanyDetailPage() {
                       {company.derivedSignals?.map((signal, i) => (
                         <div key={i} className="p-4 bg-[#fafafa] border border-[#eaeaea] rounded-lg border-l-4 border-l-[#D4AF37]">
                           <div className="flex items-center gap-2 mb-1">
-                            <Zap size={12} className="text-[#D4AF37]" />
-                            <span className="text-xs font-bold text-black">{signal.signal}</span>
+                            <AnimatedIcon><Zap size={12} className="text-[#D4AF37]" /></AnimatedIcon>
+                            <span className="text-xs font-bold text-[#707173]">{signal.signal}</span>
                           </div>
                           <p className="text-[11px] text-[#666]">{signal.description}</p>
                         </div>
@@ -477,7 +494,7 @@ function CompanyDetailPage() {
                       <div className="text-[10px] font-bold text-[#888] uppercase mb-3">Tech Stack</div>
                       <div className="flex flex-wrap gap-2">
                         {company.techStack?.map((tech, i) => (
-                          <span key={i} className="px-2.5 py-1 bg-[#fafafa] border border-[#eaeaea] text-black rounded text-[11px] font-mono">
+                          <span key={i} className="px-2.5 py-1 bg-[#fafafa] border border-[#eaeaea] text-[#707173] rounded text-[11px] font-mono">
                             {tech}
                           </span>
                         ))}
@@ -494,9 +511,9 @@ function CompanyDetailPage() {
                       <div className="space-y-4 border-l-2 border-[#eaeaea] ml-2 pl-6">
                         {company.timeline.map((item, i) => (
                           <div key={i} className="relative">
-                            <div className="absolute -left-[31px] top-1 w-2 h-2 rounded-full bg-black" />
+                            <div className="absolute -left-[31px] top-1 w-2 h-2 rounded-full bg-[#707173]" />
                             <div className="text-[10px] font-bold text-[#888] mb-1">{item.date}</div>
-                            <div className="text-sm text-black font-medium">{item.event}</div>
+                            <div className="text-sm text-[#707173] font-medium">{item.event}</div>
                           </div>
                         ))}
                       </div>
@@ -598,7 +615,7 @@ function ListsPage() {
           <p className="text-[#666] text-sm">Organize and manage your company pipelines.</p>
         </div>
         <button onClick={() => setShowCreate(true)} className="vercel-button vercel-button-primary">
-          <Plus size={14} /> Create List
+          <AnimatedIcon><Plus size={14} /></AnimatedIcon> Create List
         </button>
       </div>
 
@@ -642,10 +659,10 @@ function ListsPage() {
             </div>
             <div className="flex items-center gap-2">
               <button onClick={() => exportList(list)} className="vercel-button vercel-button-secondary">
-                <Download size={14} /> Export
+                <AnimatedIcon><Download size={14} /></AnimatedIcon> Export
               </button>
               <button onClick={() => deleteList(list.id)} className="vercel-button vercel-button-ghost text-red-500 hover:text-red-600">
-                <Trash2 size={16} />
+                <AnimatedIcon><Trash2 size={16} /></AnimatedIcon>
               </button>
             </div>
           </div>
@@ -692,7 +709,7 @@ function SavedPage() {
                 Run Search
               </button>
               <button onClick={() => deleteSearch(search.id)} className="vercel-button vercel-button-ghost text-red-500">
-                <Trash2 size={16} />
+                <AnimatedIcon><Trash2 size={16} /></AnimatedIcon>
               </button>
             </div>
           </div>
@@ -709,15 +726,25 @@ function Layout({ children }: { children: React.ReactNode }) {
   const [lists] = useState<List[]>(storage.getLists());
 
   return (
-    <div className="flex h-screen bg-white text-black overflow-hidden font-sans">
+    <div className="flex h-screen bg-white text-[#707173] overflow-hidden font-sans">
       {/* Sidebar */}
       <aside className="w-64 border-r border-[#eaeaea] bg-[#fafafa] flex flex-col shrink-0">
         <div className="p-6">
           <div className="flex items-center gap-2 mb-8">
-            <svg width="24" height="24" viewBox="0 0 76 65" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" fill="#D4AF37"/>
-            </svg>
-            <span className="font-bold text-lg tracking-tight">Signal Discovery</span>
+            <AnimatedIcon>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="drop-shadow-md">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="url(#gold-grad)" />
+                <path d="M12 2L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="rgba(0,0,0,0.1)" />
+                <defs>
+                  <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#BF953F" />
+                    <stop offset="50%" stopColor="#FCF6BA" />
+                    <stop offset="100%" stopColor="#AA771C" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </AnimatedIcon>
+            <span className="font-bold text-lg tracking-tight shiny-text">Signal Discovery</span>
           </div>
 
           <nav className="space-y-1">
@@ -745,7 +772,7 @@ function Layout({ children }: { children: React.ReactNode }) {
             <div className="flex items-center gap-2 text-sm text-[#888]">
               <span>Personal</span>
               <ChevronRight size={14} />
-              <span className="text-black font-medium">Signal Discovery</span>
+              <span className="font-medium shiny-text">Signal Discovery</span>
             </div>
             
             <div className="relative max-w-md w-full">
@@ -768,10 +795,10 @@ function Layout({ children }: { children: React.ReactNode }) {
           </div>
           <div className="flex items-center gap-3">
             <button className="vercel-button vercel-button-secondary">
-              <Share size={14} />
+              <AnimatedIcon><Share size={14} /></AnimatedIcon>
               Share
             </button>
-            <div className="w-8 h-8 rounded-full bg-black border border-[#eaeaea] flex items-center justify-center text-white text-xs font-bold">
+            <div className="w-8 h-8 rounded-full bg-[#707173] border border-[#eaeaea] flex items-center justify-center text-white text-xs font-bold">
               JD
             </div>
           </div>

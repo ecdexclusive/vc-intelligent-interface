@@ -25,6 +25,31 @@
   --gold-light: #F9F6EE;
   --gold-dark: #996515;
   --gold-gradient: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+  --silver: #C0C0C0;
+  --silver-light: #E8E8E8;
+  --silver-dark: #808080;
+  --silver-gradient: linear-gradient(135deg, #757F9A 0%, #D7DDE8 50%, #757F9A 100%);
+  --shiny-silver: linear-gradient(
+    110deg,
+    #707173 0%,
+    #707173 40%,
+    #D1D2D4 50%,
+    #707173 60%,
+    #707173 100%
+  );
+}
+
+@keyframes shine {
+  from { background-position: 200% center; }
+  to { background-position: -200% center; }
+}
+
+.shiny-text {
+  background: var(--shiny-silver);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 6s linear infinite;
 }
 
 body {
@@ -80,14 +105,16 @@ body {
 }
 
 .vercel-button-primary {
-  background: #000;
+  background: var(--shiny-silver);
+  background-size: 200% auto;
   color: #fff;
-  border: 1px solid #000;
+  border: 1px solid var(--silver-dark);
+  animation: shine 8s linear infinite;
 }
 
 .vercel-button-primary:hover {
-  background: #fff;
-  color: #000;
+  filter: brightness(1.2);
+  color: #fff;
 }
 
 .vercel-button-gold {
