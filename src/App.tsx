@@ -50,7 +50,7 @@ function SidebarItem({ icon, label, to, count }: { icon?: React.ReactNode, label
       to={to}
       className={({ isActive }) => cn(
         "w-full flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition-colors",
-        isActive ? "bg-white text-black shadow-sm border border-[#eaeaea]" : "text-[#666] hover:text-black"
+        isActive ? "bg-white text-black shadow-sm border border-[#eaeaea] border-l-2 border-l-[#D4AF37]" : "text-[#666] hover:text-black"
       )}
     >
       <div className="flex items-center gap-3">
@@ -68,7 +68,7 @@ function SidebarItem({ icon, label, to, count }: { icon?: React.ReactNode, label
 
 function StatCard({ label, value }: { label: string, value: string }) {
   return (
-    <div className="p-5 bg-white border border-[#eaeaea] rounded-xl shadow-sm">
+    <div className="p-5 bg-white border border-[#eaeaea] rounded-xl shadow-sm border-l-2 border-l-[#D4AF37]">
       <div className="text-[10px] font-bold text-[#888] uppercase tracking-widest mb-2">{label}</div>
       <div className="font-bold text-sm text-black">{value}</div>
     </div>
@@ -229,7 +229,7 @@ function CompaniesPage() {
                 </td>
                 <td className="px-6 py-4 text-sm text-[#444]">{company.industry}</td>
                 <td className="px-6 py-4">
-                  <span className="vercel-badge">{company.stage}</span>
+                  <span className="vercel-badge vercel-badge-gold">{company.stage}</span>
                 </td>
                 <td className="px-6 py-4 text-sm text-[#666]">{company.location}</td>
                 <td className="px-6 py-4 text-right">
@@ -349,7 +349,7 @@ function CompanyDetailPage() {
           <div>
             <div className="flex items-center gap-3">
               <h1 className="text-4xl font-bold tracking-tight">{company.name}</h1>
-              <span className="vercel-badge">{company.stage}</span>
+              <span className="vercel-badge vercel-badge-gold">{company.stage}</span>
             </div>
             <div className="flex items-center gap-4 mt-3">
               <a href={company.website} target="_blank" rel="noreferrer" className="text-sm text-[#666] hover:text-black flex items-center gap-1.5 font-medium">
@@ -398,7 +398,7 @@ function CompanyDetailPage() {
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-[11px] font-bold text-[#888] uppercase tracking-[0.2em]">Intelligence</h3>
               {!company.enrichedSummary && (
-                <button onClick={handleEnrich} disabled={enriching} className="vercel-button vercel-button-secondary">
+                <button onClick={handleEnrich} disabled={enriching} className="vercel-button vercel-button-gold">
                   {enriching ? <Loader2 size={14} className="animate-spin mr-2" /> : <Zap size={14} className="mr-2" />}
                   {enriching ? 'Enriching...' : 'Enrich Profile'}
                 </button>
@@ -442,9 +442,9 @@ function CompanyDetailPage() {
                     <div className="text-[10px] font-bold text-[#888] uppercase tracking-widest mb-4">Derived Signals</div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {company.derivedSignals?.map((signal, i) => (
-                        <div key={i} className="p-4 bg-[#fafafa] border border-[#eaeaea] rounded-lg">
+                        <div key={i} className="p-4 bg-[#fafafa] border border-[#eaeaea] rounded-lg border-l-4 border-l-[#D4AF37]">
                           <div className="flex items-center gap-2 mb-1">
-                            <Zap size={12} className="text-black" />
+                            <Zap size={12} className="text-[#D4AF37]" />
                             <span className="text-xs font-bold text-black">{signal.signal}</span>
                           </div>
                           <p className="text-[11px] text-[#666]">{signal.description}</p>
@@ -715,7 +715,7 @@ function Layout({ children }: { children: React.ReactNode }) {
         <div className="p-6">
           <div className="flex items-center gap-2 mb-8">
             <svg width="24" height="24" viewBox="0 0 76 65" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" fill="black"/>
+              <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" fill="#D4AF37"/>
             </svg>
             <span className="font-bold text-lg tracking-tight">Signal Discovery</span>
           </div>
@@ -762,7 +762,7 @@ function Layout({ children }: { children: React.ReactNode }) {
                     }
                   }
                 }}
-                className="w-full pl-9 pr-4 py-1.5 bg-[#fafafa] border border-[#eaeaea] focus:border-black rounded-md text-xs outline-none transition-all"
+                className="w-full pl-9 pr-4 py-1.5 bg-[#fafafa] border border-[#eaeaea] focus:border-[#D4AF37] rounded-md text-xs outline-none transition-all"
               />
             </div>
           </div>

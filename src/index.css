@@ -21,6 +21,10 @@
   --geist-error: #ee0000;
   --geist-warning: #f5a623;
   --geist-selection: #f81ce5;
+  --gold: #D4AF37;
+  --gold-light: #F9F6EE;
+  --gold-dark: #996515;
+  --gold-gradient: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
 }
 
 body {
@@ -28,8 +32,8 @@ body {
   color: var(--geist-foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  selection-background-color: var(--geist-selection);
-  selection-color: #fff;
+  selection-background-color: var(--gold);
+  selection-color: #000;
 }
 
 /* Premium Scrollbar */
@@ -86,6 +90,19 @@ body {
   color: #000;
 }
 
+.vercel-button-gold {
+  background: var(--gold-gradient);
+  color: #000;
+  border: 1px solid var(--gold-dark);
+  font-weight: 600;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.vercel-button-gold:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
 .vercel-button-secondary {
   background: #fff;
   color: var(--accents-5);
@@ -120,6 +137,12 @@ body {
   background: var(--accents-1);
   border: 1px solid var(--accents-2);
   color: var(--accents-5);
+}
+
+.vercel-badge-gold {
+  background: var(--gold-light);
+  border-color: var(--gold);
+  color: var(--gold-dark);
 }
 
 .vercel-badge.success {
