@@ -1,0 +1,57 @@
+[
+  {
+    "id": "1",
+    "name": "Linear",
+    "description": "The issue tracking tool you'll actually enjoy using.",
+    "industry": "Software",
+    "stage": "Series B",
+    "location": "San Francisco, CA",
+    "foundedYear": 2019,
+    "website": "https://linear.app",
+    "signals": ["High user growth", "Product-led growth", "Strong design culture"]
+  },
+  {
+    "id": "2",
+    "name": "Railway",
+    "description": "Infrastructure that works for you.",
+    "industry": "DevTools",
+    "stage": "Series A",
+    "location": "Remote",
+    "foundedYear": 2020,
+    "website": "https://railway.app",
+    "signals": ["Rapid adoption", "Vercel partner", "Community driven"]
+  },
+  {
+    "id": "3",
+    "name": "Supabase",
+    "description": "The open source Firebase alternative.",
+    "industry": "Database",
+    "stage": "Series B",
+    "location": "Singapore",
+    "foundedYear": 2020,
+    "website": "https://supabase.com",
+    "signals": ["Open source leader", "Strong ecosystem", "Developer favorite"]
+  },
+  {
+    "id": "4",
+    "name": "Resend",
+    "description": "Email for developers.",
+    "industry": "Communication",
+    "stage": "Seed",
+    "location": "San Francisco, CA",
+    "foundedYear": 2023,
+    "website": "https://resend.com",
+    "signals": ["Breakout design", "Fastest growing email API", "Vercel integration"]
+  },
+  {
+    "id": "5",
+    "name": "Arc (The Browser Company)",
+    "description": "A better way to use the internet.",
+    "industry": "Consumer",
+    "stage": "Series B",
+    "location": "New York, NY",
+    "foundedYear": 2019,
+    "website": "https://arc.net",
+    "signals": ["Viral adoption", "Reinventing the browser", "Design excellence"]
+  }
+]
